@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Muelle de Tito · Cevichería en Chorrillos</title>
+<meta name="description" content="Ceviches, tiraditos y jaleas con pesca del día en Chorrillos. Pide por WhatsApp o ven a comer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2a2e;
+    --ink-soft: #55656a;
+    --paper: #f7f3ea;
+    --paper-2: #efe8d8;
+    --line: #ddd4c0;
+    --sea: #1f5f6b;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 700; line-height: 1.1; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Barra superior: transparente sobre la foto, sólida al bajar */
+  header.top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    transition: background .3s ease, border-color .3s ease, color .3s ease;
+    color: #fff; border-bottom: 1px solid transparent;
+  }
+  header.top.solid {
+    background: rgba(247, 243, 234, .95); backdrop-filter: blur(6px);
+    color: var(--ink); border-color: var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: Fraunces, serif; font-weight: 700; font-size: 20px; text-decoration: none; }
+  .top nav { display: flex; gap: 26px; font-size: 15px; }
+  .top nav a { text-decoration: none; opacity: .85; }
+  .top nav a:hover { opacity: 1; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--sea); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 16px;
+    padding: 14px 22px; border-radius: var(--radius);
+  }
+  .btn:hover { background: #184d57; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-light { background: #fff; color: var(--ink); }
+  .btn-light:hover { background: #f1ede3; }
+  .btn-ghost { background: transparent; color: var(--sea); border: 1.5px solid var(--sea); }
+  .btn-ghost:hover { background: rgba(31, 95, 107, .07); }
+
+  /* Portada: la foto se funde con el papel de abajo */
+  .hero { position: relative; min-height: min(92vh, 780px); display: flex; align-items: flex-end; color: #fff; }
+  .hero-img { position: absolute; inset: 0; overflow: hidden; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; animation: drift 24s ease-out both; }
+  .hero-img::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(16, 32, 36, .72) 0%, rgba(16, 32, 36, .35) 55%, rgba(16, 32, 36, 0) 80%),
+      linear-gradient(180deg, rgba(16, 32, 36, .35) 0%, rgba(16, 32, 36, 0) 22%, rgba(16, 32, 36, 0) 62%, var(--paper) 100%);
+  }
+  @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .hero .wrap { position: relative; width: 100%; padding-bottom: 120px; }
+  .hero h1 { font-size: clamp(42px, 6.4vw, 72px); letter-spacing: -.01em; max-width: 11em; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
+  .hero p.lead { font-size: 19px; margin: 18px 0 28px; max-width: 30em; opacity: .92; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .facts { display: flex; gap: 32px; margin-top: 30px; font-size: 15px; opacity: .9; }
+  .hero .facts strong { display: block; font-size: 17px; }
+
+  section { padding: 72px 0; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+  .section-head h2, .story h2, .visit h2 { font-size: 38px; }
+  .section-head p { color: var(--ink-soft); }
+
+  /* De dónde viene el pescado: foto que sale del borde */
+  .story { padding-top: 24px; }
+  .story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .story figure { position: relative; margin-left: calc(-1 * max(20px, (100vw - 1080px) / 2 + 20px)); }
+  .story figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0 18px 18px 0; }
+  .story p { color: var(--ink-soft); font-size: 17px; margin-top: 16px; max-width: 30em; }
+  .story .sign { margin-top: 22px; font-family: Fraunces, serif; font-size: 20px; color: var(--sea); }
+
+  /* Carta */
+  .menu { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 56px; }
+  .menu-group h3 { font-size: 22px; margin: 8px 0 12px; color: var(--sea); }
+  .dish { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .dish:last-child { border-bottom: 0; }
+  .dish .name { font-weight: 600; }
+  .dish .price { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dish .desc { grid-column: 1 / -1; color: var(--ink-soft); font-size: 15px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: #5d6a12; background: #eef3c9; padding: 1px 8px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+
+  /* Cómo pedir */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+  .step b { font-family: Fraunces, serif; font-size: 28px; color: var(--sea); display: block; margin-bottom: 6px; }
+  .step p { color: var(--ink-soft); }
+
+  /* Visítanos: el muelle al atardecer, fundido arriba y abajo */
+  .visit { position: relative; padding: 160px 0 120px; overflow: hidden; }
+  .visit-bg { position: absolute; inset: 0; }
+  .visit-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .visit-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, var(--paper) 0%, rgba(247, 243, 234, 0) 26%, rgba(247, 243, 234, 0) 70%, var(--paper) 100%);
+  }
+  .visit .card {
+    position: relative; max-width: 460px; padding: 32px;
+    background: rgba(247, 243, 234, .94); backdrop-filter: blur(4px);
+    border-radius: 16px; box-shadow: 0 20px 50px rgba(29, 42, 46, .18);
+  }
+  .visit h2 { margin-bottom: 18px; }
+  .hours { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+  .hours td { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .hours td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .hours tr.today td { font-weight: 600; color: var(--sea); }
+  .card p { margin-bottom: 18px; color: var(--ink-soft); }
+  .card p strong { color: var(--ink); }
+
+  footer { padding: 24px 0 96px; font-size: 14px; color: var(--ink-soft); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
+  footer .credits { font-size: 12px; opacity: .8; }
+
+  /* Aparición suave al bajar */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Botón flotante de WhatsApp en móvil */
+  .float {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20;
+    display: none; justify-content: center;
+    box-shadow: 0 6px 20px rgba(29, 42, 46, .25);
+  }
+
+  @media (max-width: 760px) {
+    .top nav { display: none; }
+    .hero { min-height: 88vh; }
+    .hero-img img { object-position: 62% 60%; }
+    .hero-img::after {
+      background: linear-gradient(180deg, rgba(16, 32, 36, .45) 0%, rgba(16, 32, 36, .25) 30%, rgba(16, 32, 36, .65) 62%, var(--paper) 100%);
+    }
+    .hero .wrap { padding-bottom: 72px; }
+    .hero .facts { gap: 24px; }
+    .story .wrap, .menu-cols { grid-template-columns: 1fr; gap: 28px; }
+    .story figure { margin: 0 -20px; }
+    .story figure img { border-radius: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .visit { padding: 220px 0 72px; }
+    .visit .card { padding: 24px; }
+    section { padding: 52px 0; }
+    .float { display: flex; transform: translateY(120px); transition: transform .25s ease; }
+    .float.show { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-img img { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">El Muelle de Tito</a>
+    <nav>
+      <a href="#carta">Carta</a>
+      <a href="#pedir">Cómo pedir</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding:0">
+    <div class="hero-img">
+      <img
+        src="https://images.unsplash.com/photo-1618039109826-f41c26e98b9d?w=1800&q=70&auto=format&fit=crop"
+        srcset="https://images.unsplash.com/photo-1618039109826-f41c26e98b9d?w=900&q=70&auto=format&fit=crop 900w,
+                https://images.unsplash.com/photo-1618039109826-f41c26e98b9d?w=1800&q=70&auto=format&fit=crop 1800w"
+        sizes="100vw"
+        alt="Pescador en su bote entre pelícanos, en la bahía de Chorrillos">
+    </div>
+    <div class="wrap">
+      <h1>Ceviche con la pesca que llegó esta mañana.</h1>
+      <p class="lead">Cocina marina de barrio en Chorrillos desde 2009. Pescado del muelle, limón recién exprimido y ají limo de la casa.</p>
+      <div class="actions">
+        <a class="btn wa" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.900 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Pedir por WhatsApp
+        </a>
+        <a class="btn btn-light" href="#carta">Ver la carta</a>
+      </div>
+      <div class="facts">
+        <div><strong>11:00 – 17:00</strong>Martes a domingo</div>
+        <div><strong>Delivery</strong>Chorrillos y Barranco</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <figure class="reveal">
+        <img loading="lazy"
+          src="https://images.unsplash.com/photo-1716069418761-e25a02806958?w=1200&q=70&auto=format&fit=crop"
+          srcset="https://images.unsplash.com/photo-1716069418761-e25a02806958?w=700&q=70&auto=format&fit=crop 700w,
+                  https://images.unsplash.com/photo-1716069418761-e25a02806958?w=1200&q=70&auto=format&fit=crop 1200w"
+          sizes="(max-width: 760px) 100vw, 50vw"
+          alt="Vendedora preparando pescado fresco en el mercado del muelle">
+      </figure>
+      <div class="reveal">
+        <h2>Del muelle a la mesa, a dos cuadras.</h2>
+        <p>Cada mañana bajamos al terminal pesquero de Chorrillos y escogemos lo que trajeron los botes. Si no está fresco, no entra a la cocina.</p>
+        <p>Por eso la carta cambia un poco según el día: pregúntanos qué llegó hoy.</p>
+        <p class="sign">— Tito y familia</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="carta">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>La carta</h2>
+        <p>Precios en soles. La pesca cambia según el día.</p>
+      </div>
+      <div class="menu-cols">
+        <div class="menu-group">
+          <h3>Ceviches y tiraditos</h3>
+          <div class="dish"><span class="name">Ceviche clásico <span class="tag">El más pedido</span></span><span class="price">S/ 32</span><span class="desc">Pescado del día, cebolla morada, ají limo, camote y choclo.</span></div>
+          <div class="dish"><span class="name">Ceviche mixto</span><span class="price">S/ 38</span><span class="desc">Pescado, pulpo, calamar y langostinos.</span></div>
+          <div class="dish"><span class="name">Tiradito al ají amarillo</span><span class="price">S/ 34</span><span class="desc">Láminas finas de pescado en crema de ají amarillo.</span></div>
+          <div class="dish"><span class="name">Leche de tigre</span><span class="price">S/ 18</span><span class="desc">En vaso, con trozos de pescado y chicharrón de calamar.</span></div>
+        </div>
+        <div class="menu-group">
+          <h3>Calientes</h3>
+          <div class="dish"><span class="name">Jalea mixta</span><span class="price">S/ 42</span><span class="desc">Mariscos y pescado fritos, yuca y sarsa criolla. Para dos.</span></div>
+          <div class="dish"><span class="name">Arroz con mariscos</span><span class="price">S/ 36</span><span class="desc">Arroz meloso con ají panca y mariscos del día.</span></div>
+          <div class="dish"><span class="name">Chicharrón de pescado</span><span class="price">S/ 30</span><span class="desc">Con yuca frita y salsa tártara de la casa.</span></div>
+          <div class="dish"><span class="name">Chilcano de pescado</span><span class="price">S/ 15</span><span class="desc">Caldo caliente para acompañar.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pedir">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Cómo pedir</h2>
+        <p>Delivery en Chorrillos y Barranco, de 11:00 a 16:30.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b>1</b><p>Escríbenos por WhatsApp con tus platos y tu dirección.</p></div>
+        <div class="step reveal"><b>2</b><p>Te confirmamos el total y el tiempo de entrega, normalmente 30 a 45 minutos.</p></div>
+        <div class="step reveal"><b>3</b><p>Pagas con Yape, Plin o efectivo al recibir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visitanos">
+    <div class="visit-bg">
+      <img loading="lazy"
+        src="https://images.unsplash.com/photo-1688167216990-8e7c7a35cf40?w=1800&q=70&auto=format&fit=crop"
+        srcset="https://images.unsplash.com/photo-1688167216990-8e7c7a35cf40?w=900&q=70&auto=format&fit=crop 900w,
+                https://images.unsplash.com/photo-1688167216990-8e7c7a35cf40?w=1800&q=70&auto=format&fit=crop 1800w"
+        sizes="100vw"
+        alt="Botes de pescadores frente al muelle de Chorrillos al atardecer">
+    </div>
+    <div class="wrap">
+      <div class="card reveal">
+        <h2>Visítanos</h2>
+        <table class="hours" aria-label="Horario">
+          <tbody>
+            <tr data-d="1"><td>Lunes</td><td>Cerrado</td></tr>
+            <tr data-d="2"><td>Martes a viernes</td><td>11:00 – 17:00</td></tr>
+            <tr data-d="6"><td>Sábado</td><td>10:30 – 17:30</td></tr>
+            <tr data-d="0"><td>Domingo</td><td>10:30 – 17:30</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Av. Ejemplo 123, Chorrillos, Lima</strong><br>A dos cuadras del muelle de pescadores.</p>
+        <a class="btn btn-ghost" href="#">Cómo llegar en Google Maps</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>El Muelle de Tito · Chorrillos, Lima · Web de ejemplo, negocio ficticio.</span>
+    <span class="credits">Fotos en Unsplash: Santos Guerra (@santosguerra), Karina Sarmiento (@karinasarmiento), Frank Romero (@frank_romero).</span>
+  </div>
+</footer>
+
+<a class="btn wa float" href="#">Pedir por WhatsApp</a>
+
+<script>
+  // Número de WhatsApp del negocio (formato 51 + celular). Cambiar por el real.
+  const WHATSAPP = "51900000000";
+  const msg = encodeURIComponent("Hola, quiero hacer un pedido:");
+  document.querySelectorAll("a.wa").forEach(a => a.href = `https://wa.me/${WHATSAPP}?text=${msg}`);
+
+  // Barra superior: se vuelve sólida al salir de la foto
+  const bar = document.querySelector("header.top");
+  const onScroll = () => bar.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // El botón flotante aparece cuando el de la portada deja de verse
+  const float = document.querySelector(".float");
+  new IntersectionObserver(([e]) => float.classList.toggle("show", !e.isIntersecting))
+    .observe(document.querySelector(".hero .wa"));
+
+  // Aparición suave de bloques al bajar
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Resalta el horario de hoy
+  const d = new Date().getDay();
+  const row = d === 1 ? 1 : d === 0 ? 0 : d === 6 ? 6 : 2;
+  document.querySelector(`.hours tr[data-d="${row}"]`)?.classList.add("today");
+</script>
+</body>
+</html>
